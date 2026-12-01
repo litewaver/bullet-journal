@@ -43,7 +43,6 @@ function MusicScreen({ onBack }) {
     const [favorites, setFavorites] = useState([])
     useEffect(() => {
   const saved = localStorage.getItem('neon-favorites')
-  const [unlockedAchievements, setUnlockedAchievements] = useState([])
 
   if (saved) {
     setFavorites(JSON.parse(saved))
