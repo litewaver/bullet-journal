@@ -109,3 +109,13 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.time-greeting {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #a3ffcb;
+    margin-top: 15px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(163, 255, 203, 0.5);
+}

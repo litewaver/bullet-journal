@@ -1,8 +1,10 @@
 
 import { useState } from 'react'
-function GameScreen({ onOpenMusic }) {
+import CurrentDate from './CurrentDate'
+function GameScreen({ onOpenMusic, onOpenCalendar, onOpenNotepad , onOpenReadingRoom }) {
   const [selectedMenu, setSelectedMenu] = useState(0)
-   return (
+
+  return (
 
     <main className="game-screen">
       <header className="game-header">
@@ -32,9 +34,11 @@ function GameScreen({ onOpenMusic }) {
 </p>
 </section>
 
+<CurrentDate />
+
 
 <nav className="game-menu">
-  {['CONTINUE', 'NEW GAME', 'MISSION BOARD', 'COLLECTION', 'MUSIC ROOM'].map((item, index) => (
+  {['CONTINUE', 'NEW GAME', 'NOTEPAD', 'CALENDAR', 'MUSIC ROOM', 'READING ROOM'].map((item, index) => (
     <button
       key={item}
       className={`menu-option ${selectedMenu === index ? 'selected' : ''}`}
@@ -43,8 +47,17 @@ function GameScreen({ onOpenMusic }) {
       onClick={() => {
   setSelectedMenu(index)
 
-  if (item === 'MUSIC ROOM') {
-    onOpenMusic()
+  if (item === 'MUSIC ROOM' || item === 'CALENDAR' || item === 'NOTEPAD' || item === 'READING ROOM') {
+    if (item === 'MUSIC ROOM') {
+      onOpenMusic()
+    } else if (item === 'CALENDAR') {
+      onOpenCalendar()
+    } else if (item === 'NOTEPAD') {
+      onOpenNotepad()
+    } else if (item === 'READING ROOM') {
+      onOpenReadingRoom()
+    }
+
   }
 }}
     >

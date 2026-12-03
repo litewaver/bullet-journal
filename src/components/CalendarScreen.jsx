@@ -1,0 +1,77 @@
+import { useState } from 'react'
+import '../CalendarScreen.css'
+
+function CalendarScreen() {
+
+  // Remember which month we're looking at
+  const [viewDate, setViewDate] = useState(() => new Date())
+
+  // Remember which day the user selected
+  const [selectedDate, setSelectedDate] = useState(() => new Date())
+
+  // Get the current year and month
+  const year = viewDate.getFullYear()
+  const month = viewDate.getMonth()
+
+  // Find which weekday the month starts on
+  const firstDay = new Date(year, month, 1).getDay()
+
+  // Find how many days are in this month
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
+
+  // Create an array representing all calendar cells
+  const calendarDays = [
+    ...Array(firstDay).fill(null),
+    ...Array.from(
+      { length: daysInMonth },
+      (_, index) => index + 1
+    )
+  ]
+
+  // Handle the back button click
+  function onBack() {
+    // Go back to the previous month
+  }
+
+  return (
+    
+    <main className="calendar-screen">
+
+      <header className="calendar-header">
+        <button onClick={onBack} className="music-back">
+       ← BACK
+       </button>
+        <span>BULLET JOURNAL</span>
+        <span>MISSION PLANNER</span>
+      </header>
+
+      <section className="calendar-container ">
+
+        <h1>CALENDAR</h1>
+
+        <p>
+          {viewDate.toLocaleString('default', {
+            month: 'long',
+            year: 'numeric'
+          })}
+        </p>
+
+        <div className="grid grid-cols-7 gap-1 w-full">
+
+          {calendarDays.map((day, index) => (
+            <div key={index} className="calendar-day ">
+
+              {day}
+
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
+    </main>
+  )
+}
+
+export default CalendarScreen

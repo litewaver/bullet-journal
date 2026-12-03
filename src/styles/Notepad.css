@@ -1,0 +1,431 @@
+
+/* =================================
+   UNDERGROUND INSTITUTE
+   PEARL HOLOGRAPHIC NOTEPAD
+================================= */
+
+.notepad-screen {
+  --pearl-white: #f3edf3;
+  --pearl-silver: #c9c2d0;
+  --pearl-pink: #dfc3d5;
+  --pearl-lilac: #c8bfdc;
+  --pearl-champagne: #dfd0b9;
+  --pearl-muted: #a9a1ad;
+  --pearl-dark: #17171d;
+
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32px 24px 60px;
+  text-align: left;
+  color: var(--pearl-white);
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(211, 183, 214, 0.12),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 45%,
+      rgba(181, 174, 213, 0.10),
+      transparent 42%
+    ),
+    #17171d;
+
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* HEADER */
+
+.notepad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto 42px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(223, 208, 185, 0.25);
+}
+
+.notepad-eyebrow {
+  color: var(--pearl-champagne);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.notepad-header h1 {
+  color: var(--pearl-white);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 6vw, 42px);
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+}
+
+.notepad-description {
+  color: var(--pearl-muted);
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.notepad-header-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  font-size: 32px;
+  color: var(--pearl-pink);
+  border: 1px solid rgba(223, 195, 213, 0.55);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(200, 191, 220, 0.04),
+    rgba(223, 195, 213, 0.15)
+  );
+
+  box-shadow:
+    0 0 20px rgba(223, 195, 213, 0.12),
+    inset 0 0 15px rgba(255, 255, 255, 0.08);
+}
+
+/* SHARED SECTIONS */
+
+.note-editor,
+.notes-archive {
+  max-width: 850px;
+  margin: 0 auto 36px;
+}
+
+.note-editor {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 26px;
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(#222129, #222129) padding-box,
+    linear-gradient(
+      120deg,
+      #d9c8d9,
+      #777c96,
+      #e4d5c1,
+      #c6afcb,
+      #d9c8d9
+    ) border-box;
+
+  background-size: auto, 250% 250%;
+  animation: pearl-border 9s ease infinite;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.25),
+    inset 0 0 25px rgba(220, 205, 225, 0.035);
+}
+
+.note-editor::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.055) 35%,
+    rgba(223, 195, 213, 0.08) 45%,
+    transparent 65%
+  );
+
+  background-size: 250% 100%;
+  animation: pearl-shimmer 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pearl-border {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+
+  50% {
+    background-position: 0 0, 100% 50%;
+  }
+
+  100% {
+    background-position: 0 0, 0% 50%;
+  }
+}
+
+@keyframes pearl-shimmer {
+  0%, 100% {
+    background-position: 100% 0;
+  }
+
+  50% {
+    background-position: -100% 0;
+  }
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  color: var(--pearl-white);
+  font-family: 'Cinzel', serif;
+  font-size: 21px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.note-status,
+.note-count {
+  color: var(--pearl-champagne);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* INPUT LABELS */
+
+.note-editor label {
+  display: block;
+  color: var(--pearl-silver);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 22px 0 9px;
+}
+
+/* TITLE INPUT */
+
+.note-title-input,
+.note-content-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(201, 194, 208, 0.25);
+  outline: none;
+  color: var(--pearl-white);
+  background: rgba(12, 12, 18, 0.65);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.note-title-input {
+  min-height: 50px;
+  padding: 12px 14px;
+}
+
+.note-content-input {
+  min-height: 190px;
+  resize: vertical;
+  padding: 15px;
+  line-height: 1.7;
+}
+
+.note-title-input::placeholder,
+.note-content-input::placeholder {
+  color: #817a89;
+}
+
+.note-title-input:focus,
+.note-content-input:focus {
+  border-color: var(--pearl-pink);
+
+  box-shadow:
+    0 0 0 2px rgba(223, 195, 213, 0.08),
+    0 0 18px rgba(223, 195, 213, 0.12);
+}
+
+/* SAVE BUTTON */
+
+.save-note-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  border: 1px solid #e7d8e4;
+  cursor: pointer;
+
+  color: #25212a;
+  background: linear-gradient(
+    110deg,
+    #d8c9d7,
+    #f0e6e8,
+    #c5c5d7,
+    #e4d4c1
+  );
+
+  background-size: 200% 100%;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-position 0.5s ease;
+}
+
+.save-note-button:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 15px rgba(223, 195, 213, 0.3),
+    0 0 30px rgba(200, 191, 220, 0.15);
+}
+
+.save-note-button:active {
+  transform: scale(0.98);
+}
+
+/* EMPTY ARCHIVE */
+
+.empty-archive {
+  padding: 38px 20px;
+  text-align: center;
+  border: 1px solid rgba(201, 194, 208, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.empty-archive-icon {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 32px;
+  color: var(--pearl-pink);
+}
+
+.empty-archive h3 {
+  color: var(--pearl-white);
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+}
+
+.empty-archive p {
+  color: var(--pearl-muted);
+  font-size: 14px;
+}
+
+/* SAVED NOTE CARDS */
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.saved-note-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid rgba(201, 194, 208, 0.25);
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(200, 191, 220, 0.025),
+      rgba(223, 195, 213, 0.055)
+    );
+
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.025);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.saved-note-card:hover {
+  border-color: rgba(223, 195, 213, 0.7);
+  box-shadow: 0 0 18px rgba(223, 195, 213, 0.08);
+}
+
+.saved-note-card h3 {
+  color: var(--pearl-white);
+  font-family: 'Cinzel', serif;
+  margin: 0 0 5px;
+}
+
+.saved-note-date {
+  color: var(--pearl-champagne);
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.saved-note-content {
+  color: var(--pearl-muted);
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.delete-note-button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  color: var(--pearl-pink);
+  background: transparent;
+  border: 1px solid rgba(223, 195, 213, 0.35);
+  cursor: pointer;
+}
+
+.delete-note-button:hover {
+  background: rgba(223, 195, 213, 0.12);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .notepad-screen {
+    padding: 22px 15px 45px;
+  }
+
+  .notepad-header {
+    margin-bottom: 28px;
+  }
+
+  .notepad-header-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .note-editor {
+    padding: 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .saved-note-card {
+    padding: 15px;
+  }
+}
+
+/* ACCESSIBILITY: REDUCE ANIMATION */
+
+@media (prefers-reduced-motion: reduce) {
+  .note-editor,
+  .note-editor::before {
+    animation: none;
+  }
+
+  .save-note-button,
+  .saved-note-card {
+    transition: none;
+  }
+}
