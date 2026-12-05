@@ -1,5 +1,5 @@
-
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { useLocalStorage } from '../../useLocalStorage'
 import "../../styles/Notepad.css";
 
 function Notepad({ onBack }) {
@@ -7,8 +7,8 @@ function Notepad({ onBack }) {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
 
-  // This array will hold all notes created during this session.
-  const [notes, setNotes] = useState([])
+// Load saved notes and keep them synchronized with localStorage.
+const [notes, setNotes] = useLocalStorage('journalNotes', [])
 
   // Save a new note to our notes array.
   function handleSaveNote() {

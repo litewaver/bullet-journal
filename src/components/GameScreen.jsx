@@ -1,7 +1,15 @@
 
 import { useState } from 'react'
 import CurrentDate from './CurrentDate'
-function GameScreen({ onOpenMusic, onOpenCalendar, onOpenNotepad , onOpenReadingRoom }) {
+import StreakCounter from './StreakCounter'
+function GameScreen({
+  onOpenMusic,
+  onOpenCalendar,
+  onOpenNotepad,
+  onOpenReadingRoom,
+  onOpenStreakCounter,
+  onOpenMoodTracker
+}) {
   const [selectedMenu, setSelectedMenu] = useState(0)
 
   return (
@@ -10,8 +18,11 @@ function GameScreen({ onOpenMusic, onOpenCalendar, onOpenNotepad , onOpenReading
       <header className="game-header">
         <span>BULLET JOURNAL</span>
         <span>PLAYER 001</span>
-        
+
       </header>
+      <div className="floating-streak">
+        <StreakCounter />
+      </div>
 
 <section className="game-title">
   <p className="game-subtitle">WELCOME TO:</p>
@@ -36,9 +47,8 @@ function GameScreen({ onOpenMusic, onOpenCalendar, onOpenNotepad , onOpenReading
 
 <CurrentDate />
 
-
 <nav className="game-menu">
-  {['CONTINUE', 'NEW GAME', 'NOTEPAD', 'CALENDAR', 'MUSIC ROOM', 'READING ROOM'].map((item, index) => (
+  {['CONTINUE', 'NEW GAME', 'NOTEPAD', 'CALENDAR', 'MUSIC ROOM', 'READING ROOM', 'STREAK COUNTER', 'MOOD TRACKER'].map((item, index) => (
     <button
       key={item}
       className={`menu-option ${selectedMenu === index ? 'selected' : ''}`}
@@ -47,7 +57,7 @@ function GameScreen({ onOpenMusic, onOpenCalendar, onOpenNotepad , onOpenReading
       onClick={() => {
   setSelectedMenu(index)
 
-  if (item === 'MUSIC ROOM' || item === 'CALENDAR' || item === 'NOTEPAD' || item === 'READING ROOM') {
+  if (item === 'MUSIC ROOM' || item === 'CALENDAR' || item === 'NOTEPAD' || item === 'READING ROOM' || item === 'STREAK COUNTER' || item === 'MOOD TRACKER') {
     if (item === 'MUSIC ROOM') {
       onOpenMusic()
     } else if (item === 'CALENDAR') {
@@ -56,7 +66,12 @@ function GameScreen({ onOpenMusic, onOpenCalendar, onOpenNotepad , onOpenReading
       onOpenNotepad()
     } else if (item === 'READING ROOM') {
       onOpenReadingRoom()
-    }
+    } else if (item === 'STREAK COUNTER') {
+         onOpenStreakCounter()
+    } else if (item === 'MOOD TRACKER') {
+         onOpenMoodTracker()
+
+   }
 
   }
 }}

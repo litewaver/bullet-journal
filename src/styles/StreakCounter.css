@@ -1,0 +1,66 @@
+
+.streak-counter {
+    background: rgba(25, 25, 35, 0.88);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    color: white;
+
+    border: 1px solid rgba(255, 140, 66, 0.35);
+
+    border-radius: 16px;
+
+    padding: 14px 18px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.3),
+        0 0 15px rgba(255, 140, 66, 0.08);
+
+    font-family: "Segoe UI", sans-serif;
+}
+
+.streak-counter h2 {
+    font-size: 13px;
+    margin: 0;
+
+    opacity: 0.75;
+}
+
+.streak-number {
+    font-size: 28px;
+    font-weight: 700;
+
+    color: #ff984d;
+
+    margin: 6px 0;
+}
+
+.streak-counter p {
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+.streak-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+
+  background: transparent;
+  border: none;
+
+  color: white;
+  font-size: 22px;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.streak-close:hover {
+  color: #ff69d4;
+}

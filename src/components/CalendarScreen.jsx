@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import '../CalendarScreen.css'
+import "../styles/CalendarScreen.css";
 
 function CalendarScreen() {
 
@@ -29,9 +29,9 @@ function CalendarScreen() {
   ]
 
   // Handle the back button click
-  function onBack() {
-    // Go back to the previous month
-  }
+function onBack() {
+  setViewDate(new Date(year, month - 1, 1))
+}
 
   return (
     
@@ -58,13 +58,28 @@ function CalendarScreen() {
 
         <div className="grid grid-cols-7 gap-1 w-full">
 
-          {calendarDays.map((day, index) => (
-            <div key={index} className="calendar-day ">
+{calendarDays.map((day, index) => {
+  // Empty cells are used before the first day of the month
+  if (day === null) {
+    return <div key={index} className="calendar-day" />
+  }
 
-              {day}
+  // Check whether this day is currently selected
+  const isSelected =
+    selectedDate.getDate() === day &&
+    selectedDate.getMonth() === month &&
+    selectedDate.getFullYear() === year
 
-            </div>
-          ))}
+  return (
+    <div
+      key={index}
+      className={`calendar-day ${isSelected ? 'selected' : ''}`}
+      onClick={() => setSelectedDate(new Date(year, month, day))}
+    >
+      {day}
+    </div>
+  )
+})}
 
         </div>
 

@@ -1,4 +1,11 @@
 import { useState, useEffect } from 'react'
+
+/*import {
+  loadMusic,
+  saveMusic
+} from "./utils/musicStorage" */
+
+
 const favoriteTracks = [
 
   {
@@ -20,34 +27,20 @@ const favoriteTracks = [
    genre: 'indie pop',
 },
 ]
-const achievements = [
-  {
-    id: 1,
-    title: 'FIRST LISTEN',
-    description: 'Select your first track',
-  },
-  {
-    id: 2,
-    title: 'COLLECTOR',
-    description: 'Favorite three tracks',
-  },
-  {
-    id: 3,
-    title: 'MUSIC OBSESSED',
-    description: 'Select five tracks',
-  },
-]
+
 
 function MusicScreen({ onBack }) {
     const [selectedGenre, setSelectedGenre] = useState('ALL')
-    const [favorites, setFavorites] = useState([])
-    useEffect(() => {
-  const saved = localStorage.getItem('neon-favorites')
-
-  if (saved) {
-    setFavorites(JSON.parse(saved))
+   const [favorites, setFavorites] = useState(() => {
+  try {
+    const saved = localStorage.getItem('neon-favorites')
+    return saved ? JSON.parse(saved) : []
+  } catch (error) {
+    console.error('Could not load favorites:', error)
+    return []
   }
-}, [])
+})
+
 useEffect(() => {
   localStorage.setItem('neon-favorites', JSON.stringify(favorites))
 }, [favorites])
@@ -69,7 +62,7 @@ function toggleFavorite(trackId) {
         <button onClick={onBack} className="music-back">
        ← BACK
        </button>
-        <span>NEON JOURNAL</span>
+        <span>BULLET JOURNAL</span>
         <span>UNDERGROUND RADIO</span>
       </header>
 

@@ -119,3 +119,43 @@ code {
     text-transform: uppercase;
     text-shadow: 0 0 12px rgba(163, 255, 203, 0.5);
 }
+
+
+.game-screen {
+    position: relative;
+    min-height: 100vh;
+}
+
+.floating-streak {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    z-index: 9999;
+
+    width: 220px;
+
+    animation: streakFloatIn 0.5s ease-out;
+}
+
+@keyframes streakFloatIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .floating-streak {
+        top: 12px;
+        right: 12px;
+
+        width: 170px;
+    }
+}
