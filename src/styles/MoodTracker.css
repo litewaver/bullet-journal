@@ -54,7 +54,7 @@
   border: 1px solid rgba(92, 75, 120, 0.2);
   border-radius: 14px;
   color: #302940;
-  background: linear-gradient(160deg, #fff 20%, var(--mood-color));
+  background: linear-gradient(160deg, #fff 20%, var(--mood-color, #e6d9f3));
   font: inherit;
   font-weight: 600;
   cursor: pointer;

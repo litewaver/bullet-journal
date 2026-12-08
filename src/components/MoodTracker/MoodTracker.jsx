@@ -18,7 +18,7 @@ const MOODS = [
   { emoji: "😡", name: "Angry" },
   { emoji: "😱", name: "Anxious" },
   { emoji: "⚪", name: "Gray" },
-  { emoji: "💖", name: "Loved" },
+  { emoji: "💖", name: "Cherished" },
   { emoji: "😎", name: "Cool" },
   { emoji: "😇", name: "Blessed" },
   { emoji: "😤", name: "Frustrated" },
@@ -32,9 +32,11 @@ function MoodTracker({ onBack }) {
     "dailyMood",
     ""
   );
-  function handleMoodClick(label) {
-  setSelectedMood(label);
-  setShowConfetti(label === "Loved" || label === "Happy" || label === "Inspired");
+  function handleMoodClick(mood) {
+    setSelectedMood(mood.name);
+    setShowConfetti(
+      ["Loved", "Happy", "Inspired"].includes(mood.name)
+    );
 }
   
 
@@ -56,17 +58,17 @@ function MoodTracker({ onBack }) {
           <button
             key={mood.name}
             type="button"
-            onClick={() => handleMoodClick(mood.label)}
+            onClick={() => handleMoodClick(mood)}
             className={`mood-button ${
-              selectedMood === mood.label ? "selected" : ""
+              selectedMood === mood.name ? "selected" : ""
             }`}
             style={{
               "--mood-color": mood.color,
             }}
-            aria-pressed={selectedMood === mood.label}
+            aria-pressed={selectedMood === mood.name}
           >
             <span className="mood-emoji">{mood.emoji}</span>
-            <span>{mood.label}</span>
+            <span>{mood.name}</span>
           </button>
         ))}
       </div>
