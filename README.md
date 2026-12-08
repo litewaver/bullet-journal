@@ -20,9 +20,15 @@ If you are developing a production application, we recommend using TypeScript wi
 The notepad stores notes in Supabase so they are available after signing in on another device.
 
 1. Create a Supabase project at [supabase.com](https://supabase.com/).
-2. In the Supabase SQL Editor, run the SQL in `supabase/migrations/20261208000000_create_user_notes.sql`. It creates the notes table and row-level security policies so each account can only access its own notes.
+2. In the Supabase SQL Editor, run the SQL files in `supabase/migrations/` in order. They create the notes table, add per-day notes, and set row-level security so each account can only access its own notes.
 3. In the project settings, enable email/password sign-in under Authentication.
 4. Copy `.env.example` to `.env.local`. Set `VITE_SUPABASE_URL` to the project URL and `VITE_SUPABASE_ANON_KEY` to the project's publishable key (or legacy anon key).
 5. Restart the Vite server with `npm run dev`, then create an account from the Notepad screen. Sign in with that same account on other devices.
 
 The publishable/anon key is intended for browser use; never put a Supabase secret or service-role key in a `VITE_` variable. For a deployed site, add the same two variables in the hosting provider's environment settings and redeploy. Existing notes saved in this browser are imported to the first account signed into it.
+
+## Open Library Reading Room
+
+The Reading Room displays the public `currently-reading`, `already-read`, and `want-to-read` shelves for the Open Library username configured in `src/components/ReadingRoom.jsx`. Change `USERNAME` there to your Open Library username.
+
+Run both processes in separate terminals: `npm run dev` for Vite and `npm --prefix server run dev` for the local Open Library API proxy. Books and shelf status are managed in Open Library; this app displays the shelves.

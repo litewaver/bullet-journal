@@ -79,12 +79,106 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  padding: 0;
   border: 1px solid rgba(192, 132, 252, 0.2);
   border-radius: 8px;
   background: rgba(168, 85, 247, 0.06);
   color: #e9d5ff;
   font-size: clamp(12px, 3.5vw, 16px);
+  font-family: inherit;
+  cursor: pointer;
   transition: 0.2s ease;
+}
+
+.calendar-day.selected {
+  border-color: #f0abfc;
+  background: rgba(192, 132, 252, 0.28);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.2);
+}
+
+.calendar-day:focus-visible,
+.calendar-month-button:focus-visible,
+.calendar-note-button:focus-visible {
+  outline: 2px solid #f0abfc;
+  outline-offset: 2px;
+}
+
+.daily-note-editor {
+  max-width: 850px;
+  margin: 24px auto 0;
+  padding: 22px;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  border-radius: 15px;
+  background: rgba(35, 20, 55, 0.5);
+}
+
+.daily-note-editor h2 {
+  margin: 0 0 18px;
+  color: #e9d5ff;
+  font-size: 19px;
+}
+
+.calendar-note-eyebrow {
+  margin: 0 0 8px;
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.daily-note-editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 8px;
+  color: #f5eaff;
+  background: rgba(11, 7, 20, 0.8);
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.daily-note-editor textarea:focus {
+  outline: 2px solid rgba(240, 171, 252, 0.6);
+  outline-offset: 2px;
+}
+
+.calendar-note-button {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #c084fc;
+  border-radius: 8px;
+  color: #f5eaff;
+  background: rgba(168, 85, 247, 0.18);
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendar-note-button:hover:not(:disabled) {
+  background: rgba(168, 85, 247, 0.32);
+}
+
+.calendar-note-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.calendar-note-message,
+.calendar-note-error,
+.calendar-note-status {
+  color: #cbbbd8;
+  line-height: 1.5;
+}
+
+.calendar-note-error {
+  color: #ff9aab;
+}
+
+.calendar-note-status {
+  color: #a7e3bb;
 }
 
 @media (max-width: 600px) {
@@ -94,6 +188,10 @@
 
   .calendar-container {
     padding: 14px;
+  }
+
+  .daily-note-editor {
+    padding: 16px;
   }
 }
 

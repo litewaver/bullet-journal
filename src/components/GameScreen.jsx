@@ -56,7 +56,7 @@ function GameScreen({
       onClick={() => {
   setSelectedMenu(index)
 
-  if (item === 'MUSIC ROOM' || item === 'CALENDAR' || item === 'NOTEPAD' || item === 'READING ROOM' || item === 'STREAK COUNTER' || item === 'MOOD TRACKER') {
+  if (item === 'MUSIC ROOM' || item === 'CALENDAR' || item === 'NOTEPAD' || item === 'READING ROOM' || item === 'MOOD TRACKER') {
     if (item === 'MUSIC ROOM') {
       onOpenMusic()
     } else if (item === 'CALENDAR') {

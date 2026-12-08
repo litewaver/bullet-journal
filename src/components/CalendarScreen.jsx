@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import "../styles/CalendarScreen.css";
+import CalendarDayNote from './CalendarDayNote'
+import '../styles/CalendarScreen.css'
 
-function CalendarScreen({ onBack }) {
+function CalendarScreen({ onBack, onOpenNotepad }) {
 
   // Remember which month we're looking at
   const [viewDate, setViewDate] = useState(() => new Date())
@@ -70,34 +71,38 @@ function CalendarScreen({ onBack }) {
         </div>
 
         <div className="calendar-grid">
+          {calendarDays.map((day, index) => {
+            if (day === null) {
+              return <div key={index} className="calendar-day" aria-hidden="true" />
+            }
 
-{calendarDays.map((day, index) => {
-  // Empty cells are used before the first day of the month
-  if (day === null) {
-    return <div key={index} className="calendar-day" />
-  }
+            const isSelected =
+              selectedDate.getDate() === day &&
+              selectedDate.getMonth() === month &&
+              selectedDate.getFullYear() === year
 
-  // Check whether this day is currently selected
-  const isSelected =
-    selectedDate.getDate() === day &&
-    selectedDate.getMonth() === month &&
-    selectedDate.getFullYear() === year
-
-  return (
-    <div
-      key={index}
-      className={`calendar-day ${isSelected ? 'selected' : ''}`}
-      onClick={() => setSelectedDate(new Date(year, month, day))}
-    >
-      {day}
-    </div>
-  )
-})}
-
+            return (
+              <button
+                key={index}
+                type="button"
+                className={`calendar-day ${isSelected ? 'selected' : ''}`}
+                aria-pressed={isSelected}
+                aria-label={new Date(year, month, day).toLocaleDateString()}
+                onClick={() => setSelectedDate(new Date(year, month, day))}
+              >
+                {day}
+              </button>
+            )
+          })}
         </div>
 
       </section>
 
+      <CalendarDayNote
+        key={`${selectedDate.getFullYear()}-${selectedDate.getMonth()}-${selectedDate.getDate()}`}
+        date={selectedDate}
+        onOpenNotepad={onOpenNotepad}
+      />
     </main>
   )
 }

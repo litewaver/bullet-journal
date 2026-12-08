@@ -29,7 +29,10 @@ function App() {
       )}
 
       {currentScreen === 'calendar' && (
-        <CalendarScreen onBack={() => setCurrentScreen('game')} />
+        <CalendarScreen
+          onBack={() => setCurrentScreen('game')}
+          onOpenNotepad={() => setCurrentScreen('notepad')}
+        />
       )}
 
       {/* ADD THE NOTEPAD SECTION RIGHT HERE */}
