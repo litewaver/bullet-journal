@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fluentui/react-components": "^9.75.3",
+    "@supabase/server": "^1.10.0",
     "@supabase/supabase-js": "^2.120.0",
     "@vercel/speed-insights": "^2.1.1",
     "better-sqlite3": "^13.2.0",
