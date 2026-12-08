@@ -3,7 +3,9 @@ import CurrentDate from './CurrentDate'
 import '../styles/ReadingRoom.css'
 
 const USERNAME = 'victoria_joseph337'
-const API = 'http://localhost:3001/api/books'
+const API = import.meta.env.DEV
+  ? 'http://localhost:3001/api/books'
+  : '/api/books'
 
 async function getShelf(shelf) {
   const response = await fetch(

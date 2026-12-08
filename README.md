@@ -31,4 +31,4 @@ The publishable/anon key is intended for browser use; never put a Supabase secre
 
 The Reading Room displays the public `currently-reading`, `already-read`, and `want-to-read` shelves for the Open Library username configured in `src/components/ReadingRoom.jsx`. Change `USERNAME` there to your Open Library username.
 
-Run both processes in separate terminals: `npm run dev` for Vite and `npm --prefix server run dev` for the local Open Library API proxy. Books and shelf status are managed in Open Library; this app displays the shelves.
+Run both processes in separate terminals during local development: `npm run dev` for Vite and `npm --prefix server run dev` for the local Open Library API proxy. On Vercel, set the Root Directory to the repository root so the `api/` serverless function and Vite frontend are deployed together. Books and shelf status are managed in Open Library; this app displays the shelves.

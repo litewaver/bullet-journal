@@ -1,0 +1,125 @@
+
+.mood-tracker {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 32px;
+  color: #302940;
+  background: linear-gradient(160deg, #f1eaff, #e6f4ff 55%, #fdeef6);
+  box-shadow: 0 0 40px rgba(196, 175, 240, 0.45); /* lightstick glow */
+}
+
+.mood-tracker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.mood-tracker .music-back {
+  margin-left: 0;
+  border-color: #9a7dbd;
+  color: #302940;
+}
+
+.mood-tracker .mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.mood-tracker .mood-subtitle {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+.mood-tracker h2::before,
+.mood-tracker h2::after {
+  content: " ☁️ ";
+}
+
+.mood-tracker .mood-grid {
+  gap: 16px;
+}
+
+.mood-tracker .mood-button {
+  display: flex;
+  min-height: 110px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(92, 75, 120, 0.2);
+  border-radius: 14px;
+  color: #302940;
+  background: linear-gradient(160deg, #fff 20%, var(--mood-color));
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.mood-tracker .mood-emoji {
+  font-size: 2rem;
+}
+
+.mood-tracker .mood-button.selected {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 3px #c9b6f2, 0 0 24px #c9b6f2;
+}
+
+.mood-tracker .mood-button:focus-visible {
+  outline: 2px solid #68518c;
+  outline-offset: 3px;
+}
+
+.mood-tracker .mood-button:disabled {
+  cursor: not-allowed;
+}
+
+.mood-tracker .mood-button.selected::after {
+  content: "🤍";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-tracker .mood-button {
+    transition: none;
+  }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* lets you click through it */
+  overflow: hidden;
+}
+
+.confetti span {
+  position: absolute;
+  top: 0;
+  font-size: 2rem;
+  animation: fall 2s ease-in forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
+
+@media (max-width: 600px) {
+  .mood-tracker {
+    padding: 20px;
+  }
+
+  .mood-tracker-header {
+    flex-wrap: wrap;
+  }
+}

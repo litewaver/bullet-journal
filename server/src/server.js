@@ -1,7 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-
-
+import { getOpenLibraryShelf, OpenLibraryError } from '../../shared/openLibrary.js';
 
 // Create our Express application
 const app = express();
@@ -29,36 +28,15 @@ app.get("/api/health", (req, res) => {
 
 app.get('/api/books/:username/:shelf', async (req, res) => {
   const { username, shelf } = req.params;
-  const allowed = ['want-to-read', 'currently-reading', 'already-read'];
-
-  if (!allowed.includes(shelf)) {
-    return res.status(400).json({ error: 'Unknown shelf' });
-  }
 
   try {
-    const url = `https://openlibrary.org/people/${encodeURIComponent(username)}/books/${shelf}.json`;
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      console.log('Open Library replied', response.status, url);
-      return res.status(response.status).json({ error: 'Could not load shelf' });
-    }
-
-    const data = await response.json();
-    const books = (data.reading_log_entries ?? []).map(({ work, logged_date }) => ({
-      id: work.key,
-      title: work.title,
-      authors: work.author_names ?? [],
-      cover: work.cover_id
-        ? `https://covers.openlibrary.org/b/id/${work.cover_id}-M.jpg`
-        : null,
-      added: logged_date,
-    }));
-
+    const books = await getOpenLibraryShelf(username, shelf);
     res.json(books);
   } catch (error) {
-    console.log('Sync failed:', error);
-    res.status(500).json({ error: 'Sync failed' });
+    const statusCode = error instanceof OpenLibraryError ? error.statusCode : 502;
+    const message = error instanceof Error ? error.message : 'Open Library request failed.';
+    console.error('Open Library request failed:', error);
+    res.status(statusCode).json({ error: message });
   }
 });
 

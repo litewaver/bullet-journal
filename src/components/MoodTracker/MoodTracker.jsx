@@ -1,38 +1,62 @@
+import { useState } from 'react'
 import CurrentDate from "../CurrentDate";
 import { useLocalStorage } from "../../useLocalStorage";
+import "../../styles/MoodTracker.css";
+
 
 const MOODS = [
-  { id: 1, label: "Rough", emoji: "😞", color: "#5B6C9D" },
-  { id: 2, label: "Low", emoji: "😕", color: "#7FA3B8" },
-  { id: 3, label: "Okay", emoji: "😐", color: "#9DB383" },
-  { id: 4, label: "Good", emoji: "🙂", color: "#E9B949" },
-  { id: 5, label: "Great", emoji: "😄", color: "#F28B30" },
-  { id: 6, label: "Angry", emoji: "😠", color: "#C8372D" },
-  { id: 7, label: "Anxious", emoji: "😰", color: "#8E6BB5" },
-  { id: 8, label: "Tired", emoji: "😴", color: "#8A8F9C" },
-  { id: 9, label: "Excited", emoji: "🤩", color: "#E5679C" },
-  { id: 10, label: "Calm", emoji: "😌", color: "#4FB5A5" },
+  { emoji: "🥰", name: "Loved" },
+  { emoji: "😊", name: "Happy" },
+  { emoji: "🥺", name: "Sensitive" },
+  { emoji: "😭", name: "Sad" },
+  { emoji: "😴", name: "Tired" },
+  { emoji: "🫧", name: "Peaceful" },
+  { emoji: "😵‍💫", name: "Overwhelmed" },
+  { emoji: "🤍", name: "Calm" },
+  { emoji: "✨", name: "Inspired" },
+  { emoji: "😔", name: "Lonely" },
+  { emoji: "😡", name: "Angry" },
+  { emoji: "😱", name: "Anxious" },
+  { emoji: "⚪", name: "Gray" },
+  { emoji: "💖", name: "Loved" },
+  { emoji: "😎", name: "Cool" },
+  { emoji: "😇", name: "Blessed" },
+  { emoji: "😤", name: "Frustrated" },
+  { emoji: "😌", name: "Relieved" },
+  { emoji: "😕", name: "Confused" }
 ];
 
-function MoodTracker() {
+function MoodTracker({ onBack }) {
+  const [showConfetti, setShowConfetti] = useState(false);
   const [selectedMood, setSelectedMood] = useLocalStorage(
     "dailyMood",
     ""
   );
+  function handleMoodClick(label) {
+  setSelectedMood(label);
+  setShowConfetti(label === "Loved" || label === "Happy" || label === "Inspired");
+}
+  
 
   return (
     <section className="mood-tracker">
+      <header className="mood-tracker-header">
+        <button type="button" className="music-back" onClick={onBack}>
+          ← BACK
+        </button>
+        <CurrentDate />
+      </header>
 
-      <CurrentDate />
-
-      <h2>HOW ARE YOU FEELING TODAY?</h2>
+        <p className="mood-subtitle">
+          Take a breath. Pick the feeling that finds you today.
+        </p>
 
       <div className="mood-grid">
         {MOODS.map((mood) => (
           <button
-            key={mood.id}
+            key={mood.name}
             type="button"
-            onClick={() => setSelectedMood(mood.label)}
+            onClick={() => handleMoodClick(mood.label)}
             className={`mood-button ${
               selectedMood === mood.label ? "selected" : ""
             }`}
@@ -52,7 +76,17 @@ function MoodTracker() {
           Today's mood: <strong>{selectedMood}</strong>
         </p>
       )}
-
+{showConfetti && (
+  <div
+    className="confetti"
+    aria-hidden="true"
+    onAnimationEnd={() => setShowConfetti(false)}
+  >
+    {["🎉", "💖", "✨", "🌟", "🎀", "💜"].map((piece, i) => (
+      <span key={piece + i} style={{ left: `${i * 18}%` }}>{piece}</span>
+    ))}
+  </div>
+)}
     </section>
   );
 }
