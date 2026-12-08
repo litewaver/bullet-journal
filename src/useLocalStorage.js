@@ -1,38 +1,24 @@
-
 import { useState, useEffect } from "react";
 
-function useLocalStorage(key, initialValue) {
-
-  // Load the saved value when the component first loads
+export function useLocalStorage(key, initialValue) {
+  // 1. Load the saved value once, when the component first appears
   const [value, setValue] = useState(() => {
-
     try {
-      const savedValue = localStorage.getItem(key);
-
-      return savedValue !== null
-        ? JSON.parse(savedValue)
-        : initialValue;
-
-    } catch (error) {
-      console.error("Could not load localStorage:", error);
+      const saved = localStorage.getItem(key);
+      return saved !== null ? JSON.parse(saved) : initialValue;
+    } catch {
       return initialValue;
     }
-
   });
 
-  // Save the value whenever it changes
+  // 2. Save again whenever the value changes
   useEffect(() => {
-
     try {
       localStorage.setItem(key, JSON.stringify(value));
-
-    } catch (error) {
-      console.error("Could not save to localStorage:", error);
+    } catch {
+      // storage can be full or blocked; the app still works, it just won't save
     }
-
   }, [key, value]);
 
   return [value, setValue];
 }
-
-export { useLocalStorage };

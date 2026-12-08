@@ -7,7 +7,6 @@ function GameScreen({
   onOpenCalendar,
   onOpenNotepad,
   onOpenReadingRoom,
-  onOpenStreakCounter,
   onOpenMoodTracker
 }) {
   const [selectedMenu, setSelectedMenu] = useState(0)
@@ -48,7 +47,7 @@ function GameScreen({
 <CurrentDate />
 
 <nav className="game-menu">
-  {['CONTINUE', 'NEW GAME', 'NOTEPAD', 'CALENDAR', 'MUSIC ROOM', 'READING ROOM', 'STREAK COUNTER', 'MOOD TRACKER'].map((item, index) => (
+  {['CONTINUE', 'NEW GAME', 'NOTEPAD', 'CALENDAR', 'MUSIC ROOM', 'READING ROOM', 'MOOD TRACKER'].map((item, index) => (
     <button
       key={item}
       className={`menu-option ${selectedMenu === index ? 'selected' : ''}`}
@@ -66,8 +65,6 @@ function GameScreen({
       onOpenNotepad()
     } else if (item === 'READING ROOM') {
       onOpenReadingRoom()
-    } else if (item === 'STREAK COUNTER') {
-         onOpenStreakCounter()
     } else if (item === 'MOOD TRACKER') {
          onOpenMoodTracker()
 

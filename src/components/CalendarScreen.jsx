@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import "../styles/CalendarScreen.css";
 
-function CalendarScreen() {
+function CalendarScreen({ onBack }) {
 
   // Remember which month we're looking at
   const [viewDate, setViewDate] = useState(() => new Date())
@@ -28,19 +28,14 @@ function CalendarScreen() {
     )
   ]
 
-  // Handle the back button click
-function onBack() {
-  setViewDate(new Date(year, month - 1, 1))
-}
-
   return (
     
     <main className="calendar-screen">
 
       <header className="calendar-header">
         <button onClick={onBack} className="music-back">
-       ← BACK
-       </button>
+          ← BACK
+        </button>
         <span>BULLET JOURNAL</span>
         <span>MISSION PLANNER</span>
       </header>
@@ -49,14 +44,32 @@ function onBack() {
 
         <h1>CALENDAR</h1>
 
-        <p>
-          {viewDate.toLocaleString('default', {
-            month: 'long',
-            year: 'numeric'
-          })}
-        </p>
+        <div className="calendar-month-navigation">
+          <button
+            type="button"
+            className="calendar-month-button"
+            aria-label="Previous month"
+            onClick={() => setViewDate(new Date(year, month - 1, 1))}
+          >
+            ‹
+          </button>
+          <p aria-live="polite">
+            {viewDate.toLocaleString('default', {
+              month: 'long',
+              year: 'numeric'
+            })}
+          </p>
+          <button
+            type="button"
+            className="calendar-month-button"
+            aria-label="Next month"
+            onClick={() => setViewDate(new Date(year, month + 1, 1))}
+          >
+            ›
+          </button>
+        </div>
 
-        <div className="grid grid-cols-7 gap-1 w-full">
+        <div className="calendar-grid">
 
 {calendarDays.map((day, index) => {
   // Empty cells are used before the first day of the month

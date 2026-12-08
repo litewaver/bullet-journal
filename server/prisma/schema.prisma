@@ -1,0 +1,50 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+model Notebook {
+  Id          Int      @id @default(autoincrement())
+  Name        String   @db.NVarChar(100)
+  Description String?  @db.NVarChar(500)
+  CreatedAt   DateTime @default(now())
+  UpdatedAt   DateTime @updatedAt
+
+  Notes       Note[]
+}
+
+model Note {
+  Id          Int      @id @default(autoincrement())
+  Title       String   @db.NVarChar(200)
+  Content     String   @db.NVarChar(Max)
+  IsFavorite  Boolean  @default(false)
+  CreatedAt   DateTime @default(now())
+  UpdatedAt   DateTime @updatedAt
+
+  NotebookId  Int
+  Notebook    Notebook @relation(fields: [NotebookId], references: [Id], onDelete: Cascade)
+
+  Tags        NoteTag[]
+}
+
+model Tag {
+  Id          Int      @id @default(autoincrement())
+  Name        String   @unique @db.NVarChar(50)
+  CreatedAt   DateTime @default(now())
+
+  Notes       NoteTag[]
+}
+
+model NoteTag {
+  NoteId      Int
+  TagId       Int
+  Note         Note    @relation(fields: [NoteId], references: [Id], onDelete: Cascade)
+  Tag          Tag     @relation(fields: [TagId], references: [Id], onDelete: Cascade)
+
+  @@id([NoteId, TagId])
+}

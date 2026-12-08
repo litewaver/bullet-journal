@@ -1,0 +1,63 @@
+BEGIN TRY
+
+BEGIN TRAN;
+
+-- CreateTable
+CREATE TABLE [dbo].[Notebook] (
+    [Id] INT NOT NULL IDENTITY(1,1),
+    [Name] NVARCHAR(100) NOT NULL,
+    [Description] NVARCHAR(500),
+    [CreatedAt] DATETIME2 NOT NULL CONSTRAINT [Notebook_CreatedAt_df] DEFAULT CURRENT_TIMESTAMP,
+    [UpdatedAt] DATETIME2 NOT NULL,
+    CONSTRAINT [Notebook_pkey] PRIMARY KEY CLUSTERED ([Id])
+);
+
+-- CreateTable
+CREATE TABLE [dbo].[Note] (
+    [Id] INT NOT NULL IDENTITY(1,1),
+    [Title] NVARCHAR(200) NOT NULL,
+    [Content] NVARCHAR(max) NOT NULL,
+    [IsFavorite] BIT NOT NULL CONSTRAINT [Note_IsFavorite_df] DEFAULT 0,
+    [CreatedAt] DATETIME2 NOT NULL CONSTRAINT [Note_CreatedAt_df] DEFAULT CURRENT_TIMESTAMP,
+    [UpdatedAt] DATETIME2 NOT NULL,
+    [NotebookId] INT NOT NULL,
+    CONSTRAINT [Note_pkey] PRIMARY KEY CLUSTERED ([Id])
+);
+
+-- CreateTable
+CREATE TABLE [dbo].[Tag] (
+    [Id] INT NOT NULL IDENTITY(1,1),
+    [Name] NVARCHAR(50) NOT NULL,
+    [CreatedAt] DATETIME2 NOT NULL CONSTRAINT [Tag_CreatedAt_df] DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT [Tag_pkey] PRIMARY KEY CLUSTERED ([Id]),
+    CONSTRAINT [Tag_Name_key] UNIQUE NONCLUSTERED ([Name])
+);
+
+-- CreateTable
+CREATE TABLE [dbo].[NoteTag] (
+    [NoteId] INT NOT NULL,
+    [TagId] INT NOT NULL,
+    CONSTRAINT [NoteTag_pkey] PRIMARY KEY CLUSTERED ([NoteId],[TagId])
+);
+
+-- AddForeignKey
+ALTER TABLE [dbo].[Note] ADD CONSTRAINT [Note_NotebookId_fkey] FOREIGN KEY ([NotebookId]) REFERENCES [dbo].[Notebook]([Id]) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE [dbo].[NoteTag] ADD CONSTRAINT [NoteTag_NoteId_fkey] FOREIGN KEY ([NoteId]) REFERENCES [dbo].[Note]([Id]) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE [dbo].[NoteTag] ADD CONSTRAINT [NoteTag_TagId_fkey] FOREIGN KEY ([TagId]) REFERENCES [dbo].[Tag]([Id]) ON DELETE CASCADE ON UPDATE CASCADE;
+
+COMMIT TRAN;
+
+END TRY
+BEGIN CATCH
+
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+
+END CATCH

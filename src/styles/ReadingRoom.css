@@ -3,7 +3,7 @@
   min-height: 100vh;
   padding: 40px;
   background: #010918;
-  color: #242424;
+  color: #f3edf3;
   font-family: "Segoe UI", sans-serif;
 }
 
@@ -17,7 +17,7 @@
 }
 
 .reading-eyebrow {
-  color: #0078d4;
+  color: #8ecbff;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.5px;
@@ -30,7 +30,7 @@
 }
 
 .reading-description {
-  color: #616161;
+  color: #b8b2bf;
   margin: 0;
 }
 
@@ -78,6 +78,7 @@
 
 .reading-collection {
   background: #e1a2b3;
+  color: #242424;
   border: 1px solid #e1e1e1;
   border-radius: 12px;
   padding: 25px;
